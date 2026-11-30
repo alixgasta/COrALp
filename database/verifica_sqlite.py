@@ -33,7 +33,12 @@ CHECKS = [
 
 ok = True
 for label, sql, expected in CHECKS:
-    val = len(con.execute('PRAGMA foreign_key_check').fetchall()) if sql is None else con.execute(sql).fetchone()[0]
+    try:
+        val = len(con.execute('PRAGMA foreign_key_check').fetchall()) if sql is None else con.execute(sql).fetchone()[0]
+    except sqlite3.OperationalError as e:
+        if 'no such table' not in str(e): raise
+        print(f'SALTATO {label}: tabella assente (versione pubblica senza dati IUCN di dettaglio)')
+        continue
     esito = 'OK' if val == expected else 'ERRORE'
     ok &= esito == 'OK'
     print(f'{esito:7} {label}: {val} (atteso {expected})')

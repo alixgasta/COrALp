@@ -144,6 +144,7 @@ install.packages("WorldFlora")
 │   ├── verifica_sqlite.py               # controlli di integrità del database
 │   ├── latinalps_query.py               # interrogazione da terminale o da Python
 │   └── er_diagram.py                    # disegno dello schema entità-relazione
+├── data/LatinAlps_v9.2_pubblico.sqlite  # database LatinAlps (versione pubblica)
 ├── analysis/                            # analisi statistiche e figure della tesi
 ├── results/Analisi_statistiche_v9.2.xlsx# tabelle dei risultati statistici
 ├── docs/                                # schema ER e figure della tesi
@@ -241,6 +242,18 @@ python fig_mappa.py                        # mappa dei territori ALCOTRA
 ```
 
 `fig_mappa.py` richiede i confini NUTS 3 e NUTS 0 (Nuts2json, versione 2021, scala 1:3 milioni) salvati come `geo/nuts3.json` e `geo/nuts0.json`. Le figure generate sono in `docs/figure/`, i risultati statistici in `results/Analisi_statistiche_v9.2.xlsx`.
+
+### 8. Il database (`data/LatinAlps_v9.2_pubblico.sqlite`)
+
+È il database LatinAlps v9.2 usato nella tesi: 5.457 registrazioni della checklist ALCOTRA, 7.264 evidenze di uso alimentare da sei fonti, Appendici CITES, informazioni del World Checklist of Food Plants e registro delle modifiche. Si apre con qualsiasi client SQLite (ad esempio DB Browser for SQLite) oppure con `database/latinalps_query.py`:
+
+```bash
+python database/latinalps_query.py --db data/LatinAlps_v9.2_pubblico.sqlite riepilogo
+```
+
+**Perché è una versione "pubblica".** I [Terms of Use della IUCN Red List](https://www.iucnredlist.org/terms/terms-of-use) vietano di ridistribuire i dati della Red List senza autorizzazione scritta (sez. 4), ma non pongono limiti all'uso delle categorie associate a ciascun taxon (sez. 3). Per questo il database contiene le categorie IUCN (Global, Europe, Mediterranean), con anno, identificativi e link alle valutazioni, ma non criteri, minacce, habitat, usi e commercio, stress, forme di crescita, trend e quote. Queste tabelle si rigenerano con un proprio token IUCN eseguendo `conservation_enrichment_complete.py` ed `extract_iucn_ecology.py`. Gli script di analisi in `analysis/` richiedono il database completo.
+
+Chi usa i dati deve citare le fonti originali (IUCN Red List, Species+/CITES, WCVP, WFO, World Checklist of Food Plants, AlimurgITA e gli articoli delle evidenze), come indicato nella tesi.
 
 ### Script non usati nella tesi
 

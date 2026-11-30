@@ -30,8 +30,15 @@ class LatinAlpsDB:
         self.con = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
 
     def q(self, sql, params=()):
-        """Esegue una query e restituisce un DataFrame."""
-        return pd.read_sql_query(sql, self.con, params=params)
+        """Esegue una query e restituisce un DataFrame.
+        Nella versione pubblica del database le tabelle IUCN di dettaglio non ci sono:
+        in quel caso restituisce una tabella vuota invece di un errore."""
+        try:
+            return pd.read_sql_query(sql, self.con, params=params)
+        except pd.errors.DatabaseError as e:
+            if 'no such table' not in str(e): raise
+            print(f'[nota] dato non presente in questa versione del database ({e})', file=sys.stderr)
+            return pd.DataFrame()
 
     # ------------------------------------------------------------------ riepiloghi
     def riepilogo(self):
