@@ -245,13 +245,13 @@ python fig_mappa.py                        # mappa dei territori ALCOTRA
 
 ### 8. Il database (`data/LatinAlps_v9.2_pubblico.sqlite`)
 
-È il database LatinAlps v9.2 usato nella tesi: 5.457 registrazioni della checklist ALCOTRA, 7.264 evidenze di uso alimentare da sei fonti, Appendici CITES, informazioni del World Checklist of Food Plants e registro delle modifiche. Si apre con qualsiasi client SQLite (ad esempio DB Browser for SQLite) oppure con `database/latinalps_query.py`:
+È il database LatinAlps v9.2 usato nella tesi: 5.457 registrazioni della checklist ALCOTRA, 7.264 evidenze di uso alimentare da sei fonti, informazioni del World Checklist of Food Plants e registro delle modifiche. Si apre con qualsiasi client SQLite (ad esempio DB Browser for SQLite) oppure con `database/latinalps_query.py`:
 
 ```bash
 python database/latinalps_query.py --db data/LatinAlps_v9.2_pubblico.sqlite riepilogo
 ```
 
-**Perché è una versione "pubblica".** I [Terms of Use della IUCN Red List](https://www.iucnredlist.org/terms/terms-of-use) vietano di ridistribuire i dati della Red List senza autorizzazione scritta (sez. 4), ma non pongono limiti all'uso delle categorie associate a ciascun taxon (sez. 3). Per questo il database contiene le categorie IUCN (Global, Europe, Mediterranean), con anno, identificativi e link alle valutazioni, ma non criteri, minacce, habitat, usi e commercio, stress, forme di crescita, trend e quote. Queste tabelle si rigenerano con un proprio token IUCN eseguendo `conservation_enrichment_complete.py` ed `extract_iucn_ecology.py`. Gli script di analisi in `analysis/` richiedono il database completo.
+**Perché è una versione "pubblica".** I [Terms of Use della IUCN Red List](https://www.iucnredlist.org/terms/terms-of-use) vietano di ridistribuire i dati della Red List senza autorizzazione scritta (sez. 4), ma non pongono limiti all'uso delle categorie associate a ciascun taxon (sez. 3). Per questo il database contiene le categorie IUCN (Global, Europe, Mediterranean), con anno, identificativi e link alle valutazioni, ma non criteri, minacce, habitat, usi e commercio, stress, forme di crescita, trend e quote. Per lo stesso motivo la tabella `cites` è vuota: i [Terms of Use di Species+](https://speciesplus.net/terms-of-use) (clausola 3) vietano di ridistribuire i dati, anche in parte. Le appendici CITES restano consultabili su [speciesplus.net](https://speciesplus.net) e su cites.org. Queste tabelle si rigenerano con i propri token IUCN e Species+ eseguendo `conservation_enrichment_complete.py` ed `extract_iucn_ecology.py`. Gli script di analisi in `analysis/` richiedono il database completo.
 
 Chi usa i dati deve citare le fonti originali (IUCN Red List, Species+/CITES, WCVP, WFO, World Checklist of Food Plants, AlimurgITA e gli articoli delle evidenze), come indicato nella tesi.
 
