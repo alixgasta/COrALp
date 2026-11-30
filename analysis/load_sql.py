@@ -1,0 +1,23 @@
+# Carica i dati per l'analisi direttamente dal DB SQLite v9.2
+import sqlite3, pandas as pd, sys
+DB=sys.argv[1] if len(sys.argv)>1 else 'LatinAlps_v9.2.sqlite'
+c=sqlite3.connect(DB)
+q=lambda s: pd.read_sql_query(s,c)
+A=q("select row_id,species_name,infra_rank,parsed_name,lifeform,genus,family,is_edible as edible,n_fonti_edibilita from v_taxon")
+A['edible']=A.edible.astype(bool)
+E=q("select * from v_evidence")
+E['inc']=E.incluso.astype(bool)
+S=q("select row_id,db_id from taxon_source")
+IA=q("select * from iucn_assessment")
+C=q("select * from cites")
+EC=q("select * from iucn_ecology")
+H=q("select h.row_id,h.scope,h.code,c.description habitats from iucn_habitat h join iucn_habitat_class c using(code)")
+T=q("select h.row_id,h.scope,h.code,c.description threat,h.timing from iucn_threat h join iucn_threat_class c using(code)")
+U=q("select h.row_id,h.scope,h.code,c.description use from iucn_use_trade h join iucn_use_class c using(code)")
+SS=q("select h.row_id,h.scope,h.code,c.description stress from iucn_stress h join iucn_stress_class c using(code)")
+G=q("select h.row_id,h.scope,h.code,c.description gf from iucn_growth_form h join iucn_growth_form_class c using(code)")
+W=q("select * from wcfp_info")
+WD=q("select * from wcfp_distribution")
+CL=q("select * from change_log")
+pd.to_pickle(dict(A=A,E=E,S=S,IA=IA,C=C,EC=EC,H=H,T=T,U=U,SS=SS,G=G,W=W,WD=WD,CL=CL),'d.pkl')
+print(len(A),A.edible.sum(),len(E),E.inc.sum())

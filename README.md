@@ -136,11 +136,17 @@ install.packages("WorldFlora")
 ├── taxonomic_audit_v6.R                 # [2] R: audit degli identificativi (Appendice B.2)
 ├── conservation_enrichment_complete.py  # [3] Python: IUCN Red List e Species+ (Appendice C.1)
 ├── extract_iucn_ecology.py              # [4] Python: trend, quote, timing (Appendice C.2)
-├── database/
-│   └── build_sqlite.py                  # [5] Python: migrazione del workbook in SQLite
 ├── sql/
 │   ├── schema.sql                       # schema del database (Appendice E.1)
 │   └── query_esempi.sql                 # interrogazioni di esempio (Appendice E.2)
+├── database/
+│   ├── build_sqlite.py                  # migrazione del workbook in SQLite
+│   ├── verifica_sqlite.py               # controlli di integrità del database
+│   ├── latinalps_query.py               # interrogazione da terminale o da Python
+│   └── er_diagram.py                    # disegno dello schema entità-relazione
+├── analysis/                            # analisi statistiche e figure della tesi
+├── results/Analisi_statistiche_v9.2.xlsx# tabelle dei risultati statistici
+├── docs/                                # schema ER e figure della tesi
 ├── gbif_alcotra_occurrences.py          # occorrenze GBIF (non usato nella tesi)
 ├── matrix_normalization_explode.py      # normalizzazione 1NF (sostituito dallo script 3)
 ├── .gitignore
@@ -204,6 +210,37 @@ Converte il workbook finale in un database SQLite. Le colonne che nel foglio di 
 
 * **Esecuzione:** `python database/build_sqlite.py LatinAlps_SpeciesDB_v9.2.xlsx LatinAlps_v9.2.sqlite`
 * `sql/schema.sql` descrive tabelle, chiavi e viste; `sql/query_esempi.sql` contiene interrogazioni di esempio (ad esempio le specie alimurgiche minacciate o in appendice CITES).
+
+### 6. Strumenti per il database (`database/`)
+
+* `verifica_sqlite.py` ripete in SQL i controlli del workbook (conteggi, chiavi esterne, coerenza delle viste): `python database/verifica_sqlite.py LatinAlps_v9.2.sqlite`
+* `latinalps_query.py` interroga il database senza scrivere SQL, ad esempio:
+  ```bash
+  python database/latinalps_query.py riepilogo
+  python database/latinalps_query.py cerca "Allium"
+  python database/latinalps_query.py edibili --famiglia Lamiaceae --min-fonti 2 --escludi-tossiche
+  python database/latinalps_query.py minacciati
+  ```
+  Si può usare anche da Python: `from latinalps_query import LatinAlpsDB`.
+* `er_diagram.py` disegna lo schema entità-relazione (`docs/ER_LatinAlps.svg`).
+
+### 7. Analisi statistiche e figure (`analysis/`)
+
+Riproducono le analisi e le figure della tesi a partire dal database SQLite. Vanno lanciati nella stessa cartella del database, in quest'ordine:
+
+```bash
+pip install pandas numpy scipy statsmodels matplotlib seaborn shapely
+mkdir fig
+python load_sql.py LatinAlps_v9.2.sqlite   # carica le tabelle (d.pkl)
+python an2.py                              # test chi-quadro, Fisher con correzione BH, residui
+python an3.py                              # controlli aggiuntivi
+python fig2.py                             # figure dei risultati
+python fig1_pipeline.py                    # schema della pipeline
+python fig_imbuti.py                       # riconciliazione e confronto con COrALp
+python fig_mappa.py                        # mappa dei territori ALCOTRA
+```
+
+`fig_mappa.py` richiede i confini NUTS 3 e NUTS 0 (Nuts2json, versione 2021, scala 1:3 milioni) salvati come `geo/nuts3.json` e `geo/nuts0.json`. Le figure generate sono in `docs/figure/`, i risultati statistici in `results/Analisi_statistiche_v9.2.xlsx`.
 
 ### Script non usati nella tesi
 
