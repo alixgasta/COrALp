@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dati locali, cache e output
+*.sqlite
+*.xlsx
+*.xls
+*.csv
