@@ -230,14 +230,14 @@ Converte il workbook finale in un database SQLite. Le colonne che nel foglio di 
 Riproducono le analisi e le figure della tesi a partire dal database SQLite. Vanno lanciati nella stessa cartella del database, in quest'ordine:
 
 ```bash
-pip install pandas numpy scipy statsmodels matplotlib seaborn shapely
+pip install pandas numpy scipy statsmodels matplotlib seaborn shapely matplotlib-venn
 mkdir fig
 python load_sql.py LatinAlps_v9.2.sqlite   # carica le tabelle (d.pkl)
 python an2.py                              # test chi-quadro, Fisher con correzione BH, residui
 python an3.py                              # controlli aggiuntivi
 python fig2.py                             # figure dei risultati
 python fig1_pipeline.py                    # schema della pipeline
-python fig_imbuti.py                       # riconciliazione e confronto con COrALp
+python fig_venn_imbuto.py LatinAlps_v9.2.sqlite  # imbuto della riconciliazione (Figura 2) e diagramma di Venn edible_summary/database (Figura 5)
 python fig_mappa.py                        # mappa dei territori ALCOTRA
 ```
 
