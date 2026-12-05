@@ -28,8 +28,8 @@ for f in d:
     i=f['properties']['id']
     if i in AL:
         c=shape(f['geometry']).representative_point(); dx,dy=OFF.get(i,(0,0))
-        ax.text(c.x+dx,c.y+dy,AL[i][0],ha='center',va='center',fontsize=8.5,fontweight='bold',color='white' if i!='ITC31' else '#1f1f1f',zorder=6,
-                path_effects=[] if i=='ITC31' else [matplotlib.patheffects.withStroke(linewidth=2,foreground=(0,0,0,0.35))])
+        ax.text(c.x+dx,c.y+dy,AL[i][0],ha='center',va='center',fontsize=8.5,fontweight='bold',color='white',zorder=6,
+                path_effects=[matplotlib.patheffects.withStroke(linewidth=2,foreground=(0,0,0,0.35))])
 ax.text(8.55,45.95,'SVIZZERA',fontsize=8,color='#7a7a7a',ha='center',style='italic')
 ax.text(8.6,44.75,'ITALIA',fontsize=10,color='#5c5c5c',ha='center',fontweight='bold')
 ax.text(5.25,44.6,'FRANCIA',fontsize=10,color='#5c5c5c',ha='center',fontweight='bold')
